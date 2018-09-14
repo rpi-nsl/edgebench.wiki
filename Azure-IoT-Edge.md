@@ -1,0 +1,132 @@
+## Getting Started
+
+### Prerequisite
+This requires an active Microsoft Azure Subscription in Regions which support Azure IoT Edge.
+
+#### Building an image in ARM device
+1. 
+
+
+---
+### Deploy an IoT Edge Module to a ARM Device
+1. Add `azure-cli-iot-ext` in the cloud shell in Azure. [Instructions](https://docs.microsoft.com/en-us/azure/iot-edge/quickstart-linux#open-azure-cloud-shell)
+
+2. [Create](https://docs.microsoft.com/en-us/azure/iot-edge/quickstart-linux#prerequisites) a group resource. 
+
+3. [Create and Register a IoT Edge Device](https://docs.microsoft.com/en-us/azure/iot-edge/quickstart-linux#create-an-iot-hub) throught the Azure Cli.  
+
+4. Install the Azure IoT Edge Runtime on the Raspberry Pi using the following [Instructions](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-install-iot-edge-linux-arm)
+
+5. You can verify that the edge runtime is running by:
+```
+sudo systemctl status iotedge
+```
+[[images/iotedgestatus.png]]
+
+6. To see the modules running in your device you can check 
+`docker ps` or `sudo iotedge list`. To view logs you can do `journalctl -u iotedge` or for any specific module `docker logs -f <module-container-name>`
+
+7. **Deploy 1 module at a time** using the [default Azure IoT Edge instructions](https://docs.microsoft.com/en-us/azure/iot-edge/quickstart-linux#deploy-a-module) with the following changes:
+    - In `Container Create Options` paste the following for mounting the required host folders inside the docker container:
+        * Audio Pipeline:
+            ```json
+                {
+                "HostConfig": {
+                    "Mounts": [
+                        {
+                            "Type": "bind",
+                            "Source": "/home/pi/Music/Audiofiles",
+                            "Target": "/home/moduleuser/Music"
+                        },
+                        {
+                            "Type": "bind",
+                            "Source": "/home/pi/Azure/Statistics",
+                            "Target": "/home/moduleuser/Statistics"
+                        }
+                        ]
+                    }
+                }
+            ```
+        * Image Pipeline:
+            ```json
+                {
+                "HostConfig": {
+                    "Mounts": [
+                        {
+                            "Type": "bind",
+                            "Source": "/home/pi/Pictures/Samples",
+                            "Target": "/home/moduleuser/Images"
+                        },
+                        {
+                            "Type": "bind",
+                            "Source": "/home/pi/Azure/Statistics",
+                            "Target": "/home/moduleuser/Statistics"
+                        }
+                        ]
+                    }
+                }
+            ```
+        * Scalar Pipeline:
+            ```json
+                {
+                "HostConfig": {
+                    "Mounts": [
+                        {
+                            "Type": "bind",
+                            "Source": "/home/pi/Azure/Statistics",
+                            "Target": "/home/moduleuser/Statistics"
+                        }
+                        ]
+                    }
+                }
+            ```
+        For Scalar Pipeline also enter the Environment Variable as follows:
+        [[images/scalar-environment]] for specifying the amount of `SLEEP` between each message and the total number of messages to be send by `COUNT`.
+    - In the `Specify Routes` enter the following:
+        ```json
+        {
+            "routes": {
+                "route": "FROM /messages/* INTO $upstream"
+            }
+        }
+        ```
+        This means that messages from all modules will go to the IoT Hub endpoint. Only messages from specific modules can be send to cloud by confiduring the route as follows:
+        * Audio Pipeline:
+            ```json
+            {
+                "routes": {
+                    "route": "FROM /messages/modules/<audio-module-name>/outputs/audiopipeline INTO $upstream"
+                }
+            }
+            ```
+        * Image Pipeline:
+            ```json
+            {
+                "routes": {
+                    "route": "FROM /messages/modules/<image-module-name>/outputs/imagepipeline INTO $upstream"
+                }
+            }
+            ```
+        * Scalar Pipeline:
+            ```json
+            {
+                "routes": {
+                    "route": "FROM /messages/modules/<scalar-module-name>/outputs/scalarpipeline INTO $upstream"
+                }
+            }
+            ```
+
+8. On Deployment of a module, check `docker logs -f edgeHub` to see if the paths and TLS encryptions are made. Then use `docker logs -f <module-name>` to check the message/result sending status of the module. By default, each module waits 60 + 5 seconds for the `edgeHub` module to fully initialise. 
+
+9. Do  
+    ```
+        $docker logs -f <module-name>
+    ```
+    when, the result is :
+    [[image/azure-module-finish]]
+
+    this means that the module has **finished performing the computation**.
+
+10. The local statistics file will be in folder ""
+
+
