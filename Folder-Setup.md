@@ -1,10 +1,11 @@
-Create the folders in the remote edge device with ssh capability by specifying the required folders in the `yaml` file in `Scripts/config.yaml`. 
+**This will create the required folders for both Greengrass and Azure Iot Edge**
 
 **NOTE:** The utility uses `sshpass` package in Debian systems. Install it using:
 ```
 $ sudo apt-get install sshpass
 ```
 
+We will create the folders in the remote edge device with ssh capability by specifying the required folders in the `yaml` file in `Scripts/config.yaml`. 
 The default folder structure which works now is: 
 ```yaml
 # Device configurations
@@ -16,27 +17,27 @@ Devices:
 # Resource Directories for Remote ssh Build
 GGDeviceDirectories:
   - name: imagedirectory
-    actualpath: /home/pi/Pictures/Samples1
-    mountpath: /home/pi/Pictures/mountedDirectory1
+    actualpath: /home/pi/Pictures/Samples
+    mountpath: /home/pi/Pictures/mountedDirectory
 
   - name: musicdirectory
-    actualpath: /home/pi/Music/Audiofiles1
-    mountpath: /home/pi/Music/mountedDirectory1
+    actualpath: /home/pi/Music/Audiofiles
+    mountpath: /home/pi/Music/mountedDirectory
 
   - name: statsdirectoryAWS
-    actualpath: /home/pi/AWS/Statistics1
-    mountpath: /home/pi/AWS/mountedStatistics1
+    actualpath: /home/pi/AWS/Statistics
+    mountpath: /home/pi/AWS/mountedStatistics
   
   - name: statsdirectoryAzure
-    actualpath: /home/pi/Azure/Statistics1
-    mountpath: /home/pi/Azure/mountedStatistics1
+    actualpath: /home/pi/Azure/Statistics
+    mountpath: /home/pi/Azure/mountedStatistics
 ```
 
-Use the following script to remote creating the above directories:
+Use the following script to remote *creating* the above directories:
 ```
 $./Scripts/remote_directory_setup.sh create_directories
 ```
-Use the following script to remote delete the diectories:
+Use the following script to remote *delete* the diectories:
 ```
 $./Scripts/remote_directory_setup.sh delete_directories
 ```
