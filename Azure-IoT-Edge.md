@@ -123,10 +123,10 @@ sudo systemctl status iotedge
         $docker logs -f <module-name>
     ```
     when, the result is :
-    [[image/azure-module-finish]]
+    [[images/azure-module-finish]]
 
     this means that the module has **finished performing the computation**.
 
-10. The local statistics file will be in folder ""
+10. The local statistics file will be in folder `/home/pi/Azure/Statistics` in *.csv* format.
 
 

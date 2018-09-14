@@ -2,10 +2,16 @@
 ---
 
 ### Prerequisites
-1. **Before doing anything** ,first we need to set up the Raspberry Pi for both Greengrass and Azure IoT Edge. This needs `ssh` to be in the Raspberry Pi . We then create the required folders using the following these [instructions](https://github.com/akaanirban/edgebench/wiki/Folder-Setup)
+1. **Before doing anything** ,first we need to set up the Raspberry Pi for both Greengrass and Azure IoT Edge. This needs `ssh` to be setup in the Raspberry Pi . 
+
+2. Create the required folders using the following these [instructions](https://github.com/akaanirban/edgebench/wiki/Folder-Setup)
+
+3. Put the image files into `/home/pi/Pictures/Samples`
+
+4. Covert audio files downloaded to specific wav format so that it is usable by Pocketsphinx, configuring the following script `./Scripts/convert_to_wav.py` . The converted audio files shold be put in folder `/home/pi/Music/Audiofiles` 
 
 ### Notes
-1. All folders contain all the files needed to be deployed, without need of any change.
+1. Individual folders contain all the files needed for deployment on Raspberry Pi. No change is required.
 2. The folders for `Lambda` functions can be zipped and deployed. The contents of the folders for Azure IoT Edge Docker containers has all the Dockerfile and the necessary user code for deployment in a container.
 3. The Docker images need to be built in a `armhf32-v7` device: Raspberry Pi 3B+ before using them.
 
