@@ -17,7 +17,7 @@ This requires an active AWS subscription with Greengrass
         - For **Memory Limit** - set 256 MB 
         - For **Timeout** - set to 30 seconds
         - For **Lambda lifecycle** - select **Make this function long-lived and keep it running indefinitely**.
-        [[images/greengrass-lambda]]
+    [[images/greengrass-lambda.JPG]]
 
     - **Step 5.2:** Follow rest of the setps till **Step:10** in the **Instructions**
     - **Step 5.3:** On the group configuration page, choose **Subscriptions**, and then choose **Add your first Subscription**.
@@ -25,7 +25,7 @@ This requires an active AWS subscription with Greengrass
         - For the **Select a target field**, choose **Select**. Then, on the **Service** tab, choose **IoT Cloud**, and then choose **Next**.
         - In the Optional topic filter field, type *greengrass/audio_pipeline* for Audio Pipeline, *greengrass/image_pipeline* for Image Pipeline and *greengrass/scalar_pipeline* for Scalar Pipeline respectively, then choose **Next** and the **Finish**.
         - The Subscriptions will look something like this:
-        [[images/greengrass_subscription]]
+    [[images/greengrass_subscription.JPG]]
         <!-- ![image](images\greengrass_subscription) -->
 
 6. We need to set up a **Rule** to direct the incoming messages from Edge Device to S3 bucket.
