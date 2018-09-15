@@ -4,8 +4,18 @@
 This requires an active Microsoft Azure Subscription in Regions which support Azure IoT Edge.
 
 #### Building an image in ARM device
-1. 
-
+0. Make sure that Docker is installed in the Raspberry Pi in which you want to build the images.
+1. Copy the required folder from `edgebench/Edge_pipelines/Azure/` to the Raspberry Pi. For example the `Audio-Pipeline`
+    ```
+    $ scp -r edgebench/Edge_pipelines/Azure/Audio-Pipeline pi@<pi-ip-address>:/home/pi/Downloads
+    ```
+2. Build and push the images (Example for Audio-Pipeline): 
+    ```
+    $ cd ~/Downloads/Audio-Pipeline
+    $ docker build -t dockeruser:dockerrepo:audiotospeech -f Dockerfile.arm32v7 $(pwd)
+    $ docker push dockeruser:dockerrepo:audiotospeech
+    ```
+3. Use these docker images in the next step
 
 ---
 ### Deploy an IoT Edge Module to a ARM Device
@@ -18,10 +28,10 @@ This requires an active Microsoft Azure Subscription in Regions which support Az
 4. Install the Azure IoT Edge Runtime on the Raspberry Pi using the following [Instructions](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-install-iot-edge-linux-arm)
 
 5. You can verify that the edge runtime is running by:
-```
-sudo systemctl status iotedge
-```
-[[images/iotedgestatus.png]]
+    ```
+    sudo systemctl status iotedge
+    ```
+    [[images/iotedgestatus.png]]
 
 6. To see the modules running in your device you can check 
 `docker ps` or `sudo iotedge list`. To view logs you can do `journalctl -u iotedge` or for any specific module `docker logs -f <module-container-name>`
