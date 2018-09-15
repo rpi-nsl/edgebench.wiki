@@ -19,7 +19,7 @@ This requires an active AWS subscription with Greengrass
         - For **Lambda lifecycle** - select **Make this function long-lived and keep it running indefinitely**.
             [[images/greengrass-lambda]]
 
-    - **Step 5.2:** Follow rest of the setps till **Step 10** in the **Instructions**
+    - **Step 5.2:** Follow rest of the setps till **Step:10** in the **Instructions**
     - **Step 5.3:** On the group configuration page, choose **Subscriptions**, and then choose **Add your first Subscription**.
         - In the **Select a source field**, choose **Select**. Then, on the **Lambdas** tab, choose **your lambda function** as the source.
         - For the **Select a target field**, choose **Select**. Then, on the **Service** tab, choose **IoT Cloud**, and then choose **Next**.
