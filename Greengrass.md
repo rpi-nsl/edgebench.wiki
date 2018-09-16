@@ -1,6 +1,6 @@
 ## Getting Started
 
-### Prereqisite
+### Prerequisites
 This requires an active AWS subscription with Greengrass
 
 ### Deploy a Greengrass Module to a ARM Device
@@ -26,7 +26,7 @@ This requires an active AWS subscription with Greengrass
         - In the Optional topic filter field, type *greengrass/audio_pipeline* for Audio Pipeline, *greengrass/image_pipeline* for Image Pipeline and *greengrass/scalar_pipeline* for Scalar Pipeline respectively, then choose **Next** and the **Finish**.
         - The Subscriptions will look something like this:
     [[images/greengrass_subscription.JPG]]
-        <!-- ![image](images\greengrass_subscription) -->
+        
 
 6. We need to set up a **Rule** to direct the incoming messages from Edge Device to S3 bucket.
     - Create a S3 bucket, example, `myS3bucket`. Each pipeline during each run will have a separate S3 bucket. This is because we get the time of result availibility from the creation time of each blob file, hence to preserve the creation time for each result, we use a separate S3 per pipeline per run.
