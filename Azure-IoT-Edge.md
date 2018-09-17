@@ -109,7 +109,9 @@ This requires an active Microsoft Azure Subscription in Regions which support Az
                 }
             ```
         For Scalar Pipeline also enter the Environment Variable as follows:
+        
     [[images/scalar-environment]] 
+
         for specifying the amount of `SLEEP` between each message and the total number of messages to be send by `COUNT`.
     - In the `Specify Routes` enter the following:
         ```json
