@@ -109,8 +109,8 @@ This requires an active Microsoft Azure Subscription in Regions which support Az
                 }
             ```
         For Scalar Pipeline also enter the Environment Variable as follows:
-        
-    [[images/scalar-environment]] 
+
+    [[images/scalar-environment.png]] 
 
         for specifying the amount of `SLEEP` between each message and the total number of messages to be send by `COUNT`.
     - In the `Specify Routes` enter the following:
@@ -154,7 +154,7 @@ This requires an active Microsoft Azure Subscription in Regions which support Az
         $docker logs -f <module-name>
     ```
     when, the result is :
-    [[images/azure-module-finish]]
+    [[images/azure-module-finish.png]]
 
     this means that the module has **finished performing the computation**.
 
