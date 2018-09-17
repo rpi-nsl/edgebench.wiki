@@ -1,6 +1,6 @@
 ## Getting Started
 
-### Prerequisite
+### Prerequisites
 This requires an active Microsoft Azure Subscription in Regions which support Azure IoT Edge.
 
 #### Building an image in ARM device
@@ -36,7 +36,25 @@ This requires an active Microsoft Azure Subscription in Regions which support Az
 6. To see the modules running in your device you can check 
 `docker ps` or `sudo iotedge list`. To view logs you can do `journalctl -u iotedge` or for any specific module `docker logs -f <module-container-name>`
 
-7. **Deploy 1 module at a time** using the [default Azure IoT Edge instructions](https://docs.microsoft.com/en-us/azure/iot-edge/quickstart-linux#deploy-a-module) with the following changes:
+7. [**Create the route to send the results from Edge device to specific Azure BLob Storage**](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-devguide-endpoints). 
+    - Create a custom Endpoint (Azure blob storage) where wll messages will be redirected. 
+        - **Endpoint Type** - Azure Storage Container
+        - Select the Azure storage container where the results will be stored.       
+        - **Batch Frequency** - 60s
+        - **Blob file name format** - The default, or you can edit it to put results in a specific folder name of choice.
+        - Save/Okay
+    [[images/azure-edge-endpoint.JPG]]
+    - Create a `Route` or decision rule which redirects the incoming messages from the edge devices to the custom endpoint.
+        - **Data Source** - Device Messages
+        - **Endpoint** - The custom endpoint created in previous step
+        - **Query String** - True
+        - Leave the rest as Default options
+        - Save
+    [[images/azure-edge-route.JPG]]
+
+    Now that the route and endpoints are configured, the messages send from the edge device will be batched into **60s** intervals and put into Azure blob files specified by the custom endpoints. We will now move to Deployment of the Edge Modules.
+
+8. **Deploy 1 module at a time** using the [default Azure IoT Edge instructions](https://docs.microsoft.com/en-us/azure/iot-edge/quickstart-linux#deploy-a-module) with the following changes:
     - In `Container Create Options` paste the following for mounting the required host folders inside the docker container:
         * Audio Pipeline:
             ```json
@@ -126,9 +144,9 @@ This requires an active Microsoft Azure Subscription in Regions which support Az
             }
             ```
 
-8. On Deployment of a module, check `docker logs -f edgeHub` to see if the paths and TLS encryptions are made. Then use `docker logs -f <module-name>` to check the message/result sending status of the module. By default, each module waits 60 + 5 seconds for the `edgeHub` module to fully initialise. 
+9. On Deployment of a module, check `docker logs -f edgeHub` to see if the paths and TLS encryptions are made. Then use `docker logs -f <module-name>` to check the message/result sending status of the module. By default, each module waits 60 + 5 seconds for the `edgeHub` module to fully initialise. 
 
-9. Do  
+10. Do  
     ```
         $docker logs -f <module-name>
     ```
@@ -137,6 +155,6 @@ This requires an active Microsoft Azure Subscription in Regions which support Az
 
     this means that the module has **finished performing the computation**.
 
-10. The local statistics file will be in folder `/home/pi/Azure/Statistics` in *.csv* format.
+11. The local statistics file will be in folder `/home/pi/Azure/Statistics` in *.csv* format.
 
 

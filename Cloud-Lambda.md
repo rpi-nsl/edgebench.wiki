@@ -32,7 +32,7 @@ This consists of two parts. A user code which executes locally on the user data 
 6. **Lambda Creation**
     - After logging into AWS console, go to Services -> Lambda -> Create function
     - In the **Designer** tab select **S3** as a trigger and select the Trigger bucket name and **Event Type** - **Object Created(All)** and then press **ADD**. For example:
-        [[images/lambda-trigger]]
+        [[images/lambda-trigger.JPG]]
     - In **Function Code** tab
         - **Code Entry Type** - set Upload a file from Amazon S3
         - **Runtime** - set Python 2.7
