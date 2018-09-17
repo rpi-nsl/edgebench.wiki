@@ -26,7 +26,7 @@ This consists of two parts. A user code which executes locally on the user data 
 
 2. 
     - Create **1** Azure Storage account with the following options for **Account kind** and **Replication**:
-        [[images/azure-container.jpg]]
+        [[images/azure-container.JPG]]
     - Create **2** containers inside the storage account.
         - The first one will be used to upload audio files or image files or scalar values as blob files which will trigger the Azure Function. 
         - The second  will be the container where the results will be stored from the Azure function.
