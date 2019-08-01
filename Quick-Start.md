@@ -22,13 +22,13 @@
 The following is the architectural diagram for a Greengrass Edge Pipeline:
 [[https://raw.githubusercontent.com/wiki/akaanirban/edgebench/images/AWS_greengrass_architecture.jpg]]
 
-For detailed instruction for Deployment follow these [**Greengrass Instructions**](https://github.com/akaanirban/edgebench/wiki/Edge-(AWS-Greengrass))
+For detailed instruction for Deployment follow these [**Greengrass Instructions**](https://github.com/akaanirban/edgebench/wiki/AWS-Greengrass)
 
 * **Deployment in Azure IoT Edge**
 The following is the architectural diagram for a Azure IoT Edge Pipeline:
 [[https://raw.githubusercontent.com/wiki/akaanirban/edgebench/images/Azure_iotedge_architecture.jpg]]
 
-For detailed instruction for Deployment follow these [**Azure IoT Edge Instructions**](https://github.com/akaanirban/edgebench/wiki/Edge-(Azure-IoT-Edge))
+For detailed instruction for Deployment follow these [**Azure IoT Edge Instructions**](https://github.com/akaanirban/edgebench/wiki/Azure-IoT-Edge)
 
 ---
 ## Deployment for Cloud Pipelines
@@ -38,9 +38,9 @@ The following is the architectural diagram for a standard Cloud Pipeline:
 [[https://raw.githubusercontent.com/wiki/akaanirban/edgebench/images/general_cloud_diagram.jpg]]
 
 * **Deployment in AWS Lambda**
-For detailed instruction for Deployment follow the [**AWS Lambda Instructions**](https://github.com/akaanirban/edgebench/wiki/Cloud-(AWS-Lambda))
+For detailed instruction for Deployment follow the [**AWS Lambda Instructions**](https://github.com/akaanirban/edgebench/wiki/AWS-Lambda)
 
 * **Deployment in Azure Function Service**
-For detailed instruction for Deployment follow the [**Azure Functions Instructions**](https://github.com/akaanirban/edgebench/wiki/Cloud-(Azure))
+For detailed instruction for Deployment follow the [**Azure Functions Instructions**](https://github.com/akaanirban/edgebench/wiki/Azure-Functions)
 
 
