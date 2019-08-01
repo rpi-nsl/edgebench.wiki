@@ -3,7 +3,7 @@
 ### Prerequisites
 1. An active AWS subscription with Greengrass
 2. Set up the Raspberry Pi and environment using the following guide for AWS Greengrass : [Instructions](https://docs.aws.amazon.com/greengrass/latest/developerguide/setup-filter.rpi.html)
-3. Complete these instructions to create the required directories on the Raspberry Pi: (https://github.com/akaanirban/edgebench_dev/wiki/Edge-Folder-Setup)
+3. Complete [these instructions](https://github.com/akaanirban/edgebench/wiki/Edge-Folder-Setup) to create the required directories on the Raspberry Pi: 
 4. Install python3 on your Raspberry Pi, then install the following dependencies by running the following commands:
 
    - `pip3 install pyyaml`
