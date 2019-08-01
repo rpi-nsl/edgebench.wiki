@@ -31,7 +31,7 @@ This requires an active Microsoft Azure Subscription in Regions which support Az
     ```
     sudo systemctl status iotedge
     ```
-    [[images/iotedgestatus.png]]
+    [[https://raw.githubusercontent.com/wiki/akaanirban/edgebench/images/iotedgestatus.png]]
 
 6. To see the modules running in your device you can check 
 `docker ps` or `sudo iotedge list`. To view logs you can do `journalctl -u iotedge` or for any specific module `docker logs -f <module-container-name>`
@@ -43,14 +43,14 @@ This requires an active Microsoft Azure Subscription in Regions which support Az
         - **Batch Frequency** - 60s
         - **Blob file name format** - The default, or you can edit it to put results in a specific folder name of choice.
         - Save/Okay
-    [[images/azure-edge-endpoint.JPG]]
+    [[https://raw.githubusercontent.com/wiki/akaanirban/edgebench/images/azure-edge-endpoint.JPG]]
     - Create a `Route` or decision rule which redirects the incoming messages from the edge devices to the custom endpoint.
         - **Data Source** - Device Messages
         - **Endpoint** - The custom endpoint created in previous step
         - **Query String** - True
         - Leave the rest as Default options
         - Save
-    [[images/azure-edge-route.JPG]]
+    [[https://raw.githubusercontent.com/wiki/akaanirban/edgebench/images/azure-edge-route.JPG]]
 
     Now that the route and endpoints are configured, the messages send from the edge device will be batched into **60s** intervals and put into Azure blob files specified by the custom endpoints. We will now move to Deployment of the Edge Modules.
 
@@ -110,7 +110,7 @@ This requires an active Microsoft Azure Subscription in Regions which support Az
             ```
         For Scalar Pipeline also enter the Environment Variable as follows:
 
-    [[images/scalar-environment.png]] 
+    [[https://raw.githubusercontent.com/wiki/akaanirban/edgebench/images/scalar-environment.png]] 
 
         for specifying the amount of `SLEEP` between each message and the total number of messages to be send by `COUNT`.
     - In the `Specify Routes` enter the following:
@@ -154,7 +154,7 @@ This requires an active Microsoft Azure Subscription in Regions which support Az
         $docker logs -f <module-name>
     ```
     when, the result is :
-    [[images/azure-module-finish.png]]
+    [[https://raw.githubusercontent.com/wiki/akaanirban/edgebench/images/azure-module-finish.png]]
 
     this means that the module has **finished performing the computation**.
 
