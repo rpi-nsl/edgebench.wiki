@@ -15,4 +15,4 @@ Each application processes a bank of input data on an edge device and sends resu
 
 ---
 ## Getting Started
-#### For more details look into the [QuickStart](https://github.com/akaanirban/edgebench_dev/wiki/Quick-Start)
+#### For more details look into the [QuickStart](https://github.com/akaanirban/edgebench/wiki/Quick-Start)
