@@ -1,10 +1,12 @@
 **This will create the required folders for both Greengrass and Azure Iot Edge**
 
-**NOTE:** The utility uses `sshpass` package in Debian systems. Install it using:
+# Prerequisites:
+The utility uses `sshpass` package in Debian systems. Install it using:
 ```
 $ sudo apt-get install sshpass
 ```
 
+# How it works:
 We will create the folders in the remote edge device with ssh capability by specifying the required folders in the `yaml` file in `Scripts/config.yaml`. 
 The default folder structure which works now is: 
 ```yaml
@@ -33,11 +35,14 @@ GGDeviceDirectories:
     mountpath: /home/pi/Azure/mountedStatistics
 ```
 
-Use the following script to remote *creating* the above directories:
+# Instructions: 
+
+Use the following script to create the above directories:
 ```
 $./Scripts/remote_directory_setup.sh create_directories
 ```
-Use the following script to remote *delete* the diectories:
+
+If you ever want to remove the directories for some reason, run:
 ```
 $./Scripts/remote_directory_setup.sh delete_directories
 ```
