@@ -60,5 +60,6 @@ Note: This does not apply to the Thumbnail-Pipeline for AWS (which is a special 
 
     ```
 
-### N.B. The code pulls the stuff from cloud storage, so can be modified pull everything at once and store them locally.
-### Right now, the downloader for results does not download Azure IoT edge json results from Azure Blob Storage. For Azure IoT Edge, each blob contains multiple json payload. For the time being the code handles one json payload per blob. __NEED TO MODIFY__
+N.B. The code pulls the stuff from cloud storage, so can be modified pull everything at once and store them locally.
+
+Right now, the downloader for results does not download Azure IoT edge json results from Azure Blob Storage. For Azure IoT Edge, each blob contains multiple json payload. For the time being the code handles one json payload per blob. __NEED TO MODIFY__
