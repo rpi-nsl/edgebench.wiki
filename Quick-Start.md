@@ -4,7 +4,7 @@
 ### Prerequisites
 1. **Before doing anything**, we need to set up the Raspberry Pi for both Greengrass and Azure IoT Edge. This needs `ssh` to be setup in the Raspberry Pi . 
 
-2. Create the required folders for the Edge pipelines using the following these [instructions](https://github.com/akaanirban/edgebench_dev/wiki/Edge-Folder-Setup)
+2. Create the required folders for the Edge pipelines using the following these [instructions](https://github.com/akaanirban/edgebench/wiki/Edge-Folder-Setup)
 
 3. Put the image files into `/home/pi/Pictures/Samples`. Sample image files are included in `edgebench/InputData/Image`
 
@@ -22,13 +22,13 @@
 The following is the architectural diagram for a Greengrass Edge Pipeline:
 [[https://raw.githubusercontent.com/wiki/akaanirban/edgebench/images/AWS_greengrass_architecture.jpg]]
 
-For detailed instruction for Deployment follow these [**Greengrass Instructions**](https://github.com/akaanirban/edgebench_dev/wiki/Edge-(AWS-Greengrass))
+For detailed instruction for Deployment follow these [**Greengrass Instructions**](https://github.com/akaanirban/edgebench/wiki/Edge-(AWS-Greengrass))
 
 * **Deployment in Azure IoT Edge**
 The following is the architectural diagram for a Azure IoT Edge Pipeline:
 [[https://raw.githubusercontent.com/wiki/akaanirban/edgebench/images/Azure_iotedge_architecture.jpg]]
 
-For detailed instruction for Deployment follow these [**Azure IoT Edge Instructions**](https://github.com/akaanirban/edgebench_dev/wiki/Edge-(Azure-IoT-Edge))
+For detailed instruction for Deployment follow these [**Azure IoT Edge Instructions**](https://github.com/akaanirban/edgebench/wiki/Edge-(Azure-IoT-Edge))
 
 ---
 ## Deployment for Cloud Pipelines
@@ -38,9 +38,9 @@ The following is the architectural diagram for a standard Cloud Pipeline:
 [[https://raw.githubusercontent.com/wiki/akaanirban/edgebench/images/general_cloud_diagram.jpg]]
 
 * **Deployment in AWS Lambda**
-For detailed instruction for Deployment follow the [**AWS Lambda Instructions**](https://github.com/akaanirban/edgebench_dev/wiki/Cloud-(AWS-Lambda))
+For detailed instruction for Deployment follow the [**AWS Lambda Instructions**](https://github.com/akaanirban/edgebench/wiki/Cloud-(AWS-Lambda))
 
 * **Deployment in Azure Function Service**
-For detailed instruction for Deployment follow the [**Azure Functions Instructions**](https://github.com/akaanirban/edgebench_dev/wiki/Cloud-(Azure))
+For detailed instruction for Deployment follow the [**Azure Functions Instructions**](https://github.com/akaanirban/edgebench/wiki/Cloud-(Azure))
 
 
